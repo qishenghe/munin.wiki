@@ -34,7 +34,7 @@
         gravelJdbc.setUsername(userName);
         gravelJdbc.setPassword(password);
         // 配置表名映射
-        gravelJdbc.setSourceTableName("tmp");
+        gravelJdbc.setSourceTableName("dict_table");
         // 配置字段映射
         gravelJdbc.setColNameDictCode("dict_code");
         gravelJdbc.setColNameCode("code");
