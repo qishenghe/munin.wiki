@@ -12,6 +12,19 @@
 
 （注：准备如图所示字典表，字段名可自定义，使用时配置相关映射）
 
+## 依赖引入
+
+```java
+        <!-- druid -->
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>druid</artifactId>
+            <version>1.2.3</version>
+        </dependency>
+```
+
+（注：需要额外引入对应的数据库驱动）
+
 ## 创建并配置Gravel策略组原子
 
 ```java
