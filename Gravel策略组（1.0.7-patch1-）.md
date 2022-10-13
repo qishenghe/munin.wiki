@@ -2,7 +2,7 @@
 
 ## 目的
 
-本功能旨在提供更便捷的数据接入策略，降低开发成本，无缝对接原有标准输入格式，目前仅支持jdbc协议（support by version : 1.0.7 +）
+本功能旨在提供更便捷的数据接入策略，降低开发成本，无缝对接原有标准输入格式，目前仅支持jdbc协议（support by version : 1.0.7-patch1 +）
 
 # 如何使用
 
@@ -28,18 +28,27 @@
 ## 创建并配置Gravel策略组原子
 
 ```java
-        GravelJdbc gravelJdbc = new GravelJdbc();
-        // 配置数据源
-        gravelJdbc.setUrl(url);
-        gravelJdbc.setUsername(userName);
-        gravelJdbc.setPassword(password);
-        // 配置表名映射
-        gravelJdbc.setSourceTableName("dict_table");
-        // 配置字段映射
-        gravelJdbc.setColNameDictCode("dict_code");
-        gravelJdbc.setColNameCode("code");
-        gravelJdbc.setColNameMeaning("meaning");
-        gravelJdbc.setColNameSortNum("sort_num");
+        DruidDataSource dataSource = new DruidDataSource();
+        dataSource.setUrl(url);
+        dataSource.setUsername(username);
+        dataSource.setPassword(password);
+
+        GravelJdbc gravelJdbc = new GravelJdbc.Builder()
+                // 配置数据源
+                .setDataSource(dataSource)
+                // 【可选】配置数据库类型，适配方言
+                .setSourceDbType(DbType.mysql)
+                // 方案一：配置资源表
+//                .setSourceTable("sys_dict")
+                // 方案二：配置临时资源表
+                .setSourceSql("(select * from sys_dict limit 0, 10)")
+                // 配置字典编码列名
+                .setColDictCode("type_code")
+                // 配置key列名
+                .setColCode("code")
+                // 配置value列名
+                .setColMeaning("meaning")
+                .build();
 ```
 
 ## 创建MuninSession
@@ -64,22 +73,27 @@
 demo
 
 ```java
-        String url = "jdbc:mysql://xxx:3306";
-        String username = "username";
-        String password = "password";
+        DruidDataSource dataSource = new DruidDataSource();
+        dataSource.setUrl(url);
+        dataSource.setUsername(username);
+        dataSource.setPassword(password);
 
-        GravelJdbc gravelJdbc = new GravelJdbc();
-        // 配置数据源
-        gravelJdbc.setUrl(url);
-        gravelJdbc.setUsername(username);
-        gravelJdbc.setPassword(password);
-        // 配置表名映射
-        gravelJdbc.setSourceTableName("tmp");
-        // 配置字段映射
-        gravelJdbc.setColNameDictCode("dict_code");
-        gravelJdbc.setColNameCode("code");
-        gravelJdbc.setColNameMeaning("meaning");
-        gravelJdbc.setColNameSortNum("sort_num");
+        GravelJdbc gravelJdbc = new GravelJdbc.Builder()
+                // 配置数据源
+                .setDataSource(dataSource)
+                // 【可选】配置数据库类型，适配方言
+                .setSourceDbType(DbType.mysql)
+                // 方案一：配置资源表
+//                .setSourceTable("sys_dict")
+                // 方案二：配置临时资源表
+                .setSourceSql("(select * from sys_dict limit 0, 10)")
+                // 配置字典编码列名
+                .setColDictCode("type_code")
+                // 配置key列名
+                .setColCode("code")
+                // 配置value列名
+                .setColMeaning("meaning")
+                .build();
 
         // session create
         MuninSession muninSession = MuninSession.builder()
